@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Czemi.DateFuncs", "Czemi.DateFuncs\Czemi.DateFuncs.csproj", "{7C5285DD-B42A-4308-B201-EA28FB730A9D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DateFuncs.Tests", "DateFuncs.Tests\DateFuncs.Tests.csproj", "{547CF3C2-F45F-4EF0-9919-EE6BF7E2EF99}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7C5285DD-B42A-4308-B201-EA28FB730A9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C5285DD-B42A-4308-B201-EA28FB730A9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C5285DD-B42A-4308-B201-EA28FB730A9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C5285DD-B42A-4308-B201-EA28FB730A9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{547CF3C2-F45F-4EF0-9919-EE6BF7E2EF99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{547CF3C2-F45F-4EF0-9919-EE6BF7E2EF99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{547CF3C2-F45F-4EF0-9919-EE6BF7E2EF99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{547CF3C2-F45F-4EF0-9919-EE6BF7E2EF99}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6E97F96E-2C0A-453B-8B47-95A9FB0AD5AA}
+	EndGlobalSection
+EndGlobal
