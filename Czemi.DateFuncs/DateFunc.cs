@@ -6,6 +6,135 @@ namespace Czemi.DateFuncs
 {
     public static partial class DateFunc
     {
+        //-------------------------------Days-----------------------------------------------------------------//
+        public static DateRange GetDaysRange(DateTime date, int days)
+        {
+            DateTime tempDate = date.AddDays(days);
+            return new DateRange
+            {
+                Start = tempDate < date ? tempDate : date,
+                End = tempDate < date ? date : tempDate
+            };
+        }
+
+        public static DateRange GetDays2DateRange(int days)
+        {
+            return GetDaysRange(DateTime.Now, days);
+        }
+
+        public static DateRange GetDays2DateRange(DateTime date, int days)
+        {
+            return GetDaysRange(date, days);
+        }
+
+        //----------------------------------------Week-----------------------------------------------------------------//
+        public static DateRange GetWeekRange(DateTime date)
+        {
+            // Calculate offset where Monday is the first day of the week
+            int diff = (7 + (date.DayOfWeek - DayOfWeek.Monday)) % 7;
+
+            return new DateRange
+            {
+                Start = date.AddDays(-diff).Date,
+                End = date.AddDays(6 - diff).Date
+            };
+        }
+
+        public static DateRange GetWeekRange()
+        {
+            return GetWeekRange(DateTime.Now);
+        }
+
+        public static DateRange GetWeeksRange(DateTime date, int weeks)
+        {
+            DateTime tempDate = date.AddDays(weeks * 7);
+            return new DateRange
+            {
+                Start = GetWeekStart(tempDate < date ? tempDate : date),
+                End = GetWeekEnd(tempDate < date ? date : tempDate)
+            };
+        }
+
+        public static DateRange GetWeeksRange(int weeks)
+        {
+            return GetWeeksRange(DateTime.Now, weeks);
+        }
+
+        public static DateRange GetPrevWeekRange(DateTime date)
+        {
+            return GetWeekRange(date.AddDays(-7));
+        }
+
+        public static DateRange GetPrevWeekRange()
+        {
+            return GetPrevWeekRange(DateTime.Now);
+        }
+
+        public static DateRange GetWeek2DateRange(DateTime date)
+        {
+            DateRange range = GetWeekRange(date);
+            range.End = date;
+
+            return range;
+        }
+
+        public static DateRange GetWeek2DateRange()
+        {
+            return GetWeek2DateRange(DateTime.Now);
+        }
+
+        public static DateRange GetWeek2DateRange(DateTime date, int weeks)
+        {
+            DateRange range = GetWeeksRange(date, weeks);
+            if (weeks < 0)
+            {
+                range.End = date;
+            }
+            else
+            {
+                range.Start = date;
+            }
+            return range;
+        }
+
+        public static DateRange GetWeek2DateRange(int weeks)
+        {
+            return GetWeek2DateRange(DateTime.Now, weeks);
+        }
+
+        public static DateRange GetPrevWeek2DateRange(DateTime date)
+        {
+            DateRange range = GetPrevWeekRange(date);
+            range.End = date;
+
+            return range;
+        }
+
+        public static DateRange GetPrevWeek2DateRange()
+        {
+            return GetPrevWeek2DateRange(DateTime.Now);
+        }
+
+        public static DateTime GetWeekStart(DateTime date)
+        {
+            return GetWeekRange(date).Start;
+        }
+
+        public static DateTime GetWeekStart()
+        {
+            return GetWeekStart(DateTime.Now);
+        }
+
+        public static DateTime GetWeekEnd(DateTime date)
+        {
+            return GetWeekRange(date).End;
+        }
+
+        public static DateTime GetWeekEnd()
+        {
+            return GetWeekEnd(DateTime.Now);
+        }
+
         //--------------------------Months----------------------------------------------------------------------//
         public static DateTime GetMonthEnd(DateTime date)
         {
@@ -31,6 +160,7 @@ namespace Czemi.DateFuncs
 
         public static DateRange GetMonthRange(DateTime date)
         {
+
             DateRange range = new DateRange
             {
                 Start = new DateTime(date.Year, date.Month, 1),
@@ -45,11 +175,38 @@ namespace Czemi.DateFuncs
             return GetMonthRange(DateTime.Now);
         }
 
+        public static DateRange GetMonthRange(DateTime date, int months)
+        {
+            DateTime tempDate = date.AddMonths(months);
+
+            return new DateRange
+            {
+                Start = GetMonthStart(tempDate < date ? tempDate : date),
+                End = GetMonthEnd(tempDate < date ? date : tempDate)
+            };
+        }
+
+        public static DateRange GetMonthRange(int months)
+        {
+            return GetMonthRange(DateTime.Now, months);
+        }
+
         public static DateRange GetPrevMonthRange(DateTime date)
         {
             DateTime tempDate = new DateTime(date.Year, date.Month - 1, date.Day);
             DateRange range = GetMonthRange(tempDate);
             return range;
+        }
+
+        public static DateRange GetPrevMonth2DateRange(DateTime date)
+        {
+            DateTime tempDate = new DateTime(date.Year, date.Month, 1).AddMonths(-1);
+            return GetMonth2DateRange(tempDate);
+        }
+
+        public static DateRange GetPrevMonth2DateRange()
+        {
+            return GetPrevMonth2DateRange(DateTime.Now);
         }
 
         public static DateRange GetPrevMonthRange()
@@ -63,6 +220,26 @@ namespace Czemi.DateFuncs
             range.End = date;
 
             return range;
+        }
+
+        public static DateRange GetMonth2DateRange(DateTime date, int months)
+        {
+            DateRange range = GetMonthRange(date, months);
+            if (months < 0)
+            {
+                range.End = date;
+            }
+            else
+            {
+                range.Start = date;
+            }
+
+            return range;
+        }
+
+        public static DateRange GetMonth2DateRange(int months)
+        {
+            return GetMonth2DateRange(DateTime.Now, months);
         }
 
         public static DateRange GetMonth2DateRange()
@@ -126,6 +303,17 @@ namespace Czemi.DateFuncs
             return GetPrevQuarterRange(DateTime.Now);
         }
 
+        public static DateRange GetPrevQuarter2DateRange(DateTime date)
+        {
+            DateTime quaterDate = date.AddMonths(-3);
+            return GetQuarter2DateRange(quaterDate);
+        }
+
+        public static DateRange GetPrevQuarter2DateRange()
+        {
+            return GetPrevQuarter2DateRange(DateTime.Now);
+        }
+
         public static DateRange GetQuarter2DateRange(DateTime date)
         {
             DateRange range = GetQuarterRange(date);
@@ -157,67 +345,6 @@ namespace Czemi.DateFuncs
         public static DateTime GetQuarterEnd()
         {
             return GetQuarterEnd(DateTime.Now);
-        }
-
-        //----------------------------------------Week-----------------------------------------------------------------//
-        public static DateRange GetWeekRange(DateTime date)
-        {
-            // Calculate offset where Monday is the first day of the week
-            int diff = (7 + (date.DayOfWeek - DayOfWeek.Monday)) % 7;
-
-            return new DateRange
-            {
-                Start = date.AddDays(-diff).Date,
-                End = date.AddDays(6 - diff).Date
-            };
-        }
-
-        public static DateRange GetWeekRange()
-        {
-            return GetWeekRange(DateTime.Now);
-        }
-
-        public static DateRange GetPrevWeekRange(DateTime date)
-        {
-            return GetWeekRange(date.AddDays(-7));
-        }
-
-        public static DateRange GetPrevWeekRange()
-        {
-            return GetPrevWeekRange(DateTime.Now);
-        }
-
-        public static DateRange GetWeek2DateRange(DateTime date)
-        {
-            DateRange range = GetWeekRange(date);
-            range.End = date;
-
-            return range;
-        }
-
-        public static DateRange GetWeek2DateRange()
-        {
-            return GetWeek2DateRange(DateTime.Now);
-        }
-
-        public static DateTime GetWeekStart(DateTime date)
-        {
-            return GetWeekRange(date).Start;
-        }
-
-        public static DateTime GetWeekStart()
-        {
-            return GetWeekStart(DateTime.Now);
-        }
-
-        public static DateTime GetWeekEnd(DateTime date)
-        {
-            return GetWeekRange(date).End;
-        }
-
-        public static DateTime GetWeekEnd()
-        {
-            return GetWeekEnd(DateTime.Now);
         }
 
         //-------------------------------------------------------Year---------------------------------------------//
@@ -258,6 +385,18 @@ namespace Czemi.DateFuncs
         public static DateRange GetPrevYearRange()
         {
             return GetPrevYearRange(DateTime.Now);
+        }
+
+        public static DateRange GetPrevYear2DateRange(DateTime date)
+        {
+            DateRange range = GetPrevYearRange(date);
+            range.End = date;
+            return range;
+        }
+
+        public static DateRange GetPrevYear2DateRange()
+        {
+            return GetPrevYear2DateRange(DateTime.Now);
         }
 
         public static DateTime GetYearStart(DateTime date)
