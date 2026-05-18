@@ -17,14 +17,9 @@ namespace Czemi.DateFuncs
             };
         }
 
-        public static DateRange GetDays2DateRange(int days)
+        public static DateRange GetDaysRange(int days)
         {
             return GetDaysRange(DateTime.Now, days);
-        }
-
-        public static DateRange GetDays2DateRange(DateTime date, int days)
-        {
-            return GetDaysRange(date, days);
         }
 
         //----------------------------------------Week-----------------------------------------------------------------//
@@ -287,15 +282,34 @@ namespace Czemi.DateFuncs
             return result;
         }
 
+        public static DateRange GetQuarterRange(DateTime date, int quarters)
+        {
+            DateTime quaterDate = date.AddMonths(3 * quarters);
+            return GetQuarterRange(quaterDate);
+        }
+
         public static DateRange GetQuarterRange()
         {
             return GetQuarterRange(DateTime.Now);
         }
 
+        public static DateRange GetQuarterRange(int quarters)
+        {
+            return GetQuarterRange(DateTime.Now, quarters);
+        }
+
+        public static DateRange GetPrevQuarterRange(DateTime date, int quarters)
+        {
+            return GetQuarterRange(date, -quarters);
+        }
+        public static DateRange GetPrevQuarterRange(int quarters)
+        {
+            return GetPrevQuarterRange(DateTime.Now, quarters);
+        }
+
         public static DateRange GetPrevQuarterRange(DateTime date)
         {
-            DateTime quaterDate = date.AddMonths(-3);
-            return GetQuarterRange(quaterDate);
+            return GetPrevQuarterRange(date, 1);
         }
 
         public static DateRange GetPrevQuarterRange()
@@ -314,12 +328,25 @@ namespace Czemi.DateFuncs
             return GetPrevQuarter2DateRange(DateTime.Now);
         }
 
-        public static DateRange GetQuarter2DateRange(DateTime date)
+        public static DateRange GetQuarter2DateRange(DateTime date, int quarters)
         {
-            DateRange range = GetQuarterRange(date);
+            DateRange range = GetQuarterRange(date, quarters);
             range.End = date;
 
             return range;
+        }
+
+        public static DateRange GetQuarter2DateRange(DateTime date)
+        {
+            DateRange range = GetQuarter2DateRange(date, 0);
+            range.End = date;
+
+            return range;
+        }
+
+        public static DateRange GetQuarter2DateRange(int quarters)
+        {
+            return GetQuarter2DateRange(DateTime.Now, quarters);
         }
 
         public static DateRange GetQuarter2DateRange()
@@ -327,24 +354,44 @@ namespace Czemi.DateFuncs
             return GetQuarter2DateRange(DateTime.Now);
         }
 
+        public static DateTime GetQuarterStart(DateTime date, int quarters)
+        {
+            return GetQuarterRange(date, quarters).Start;
+        }
+
         public static DateTime GetQuarterStart(DateTime date)
         {
-            return GetQuarterRange(date).Start;
+            return GetQuarterStart(date, 0);
+        }
+
+        public static DateTime GetQuarterStart(int quarters)
+        {
+            return GetQuarterStart(DateTime.Now, quarters);
         }
 
         public static DateTime GetQuarterStart()
         {
-            return GetQuarterStart(DateTime.Now);
+            return GetQuarterStart(DateTime.Now, 0);
+        }
+
+        public static DateTime GetQuarterEnd(DateTime date, int quarters)
+        {
+            return GetQuarterRange(date, quarters).End;
         }
 
         public static DateTime GetQuarterEnd(DateTime date)
         {
-            return GetQuarterRange(date).End;
+            return GetQuarterEnd(date, 0);
+        }
+
+        public static DateTime GetQuarterEnd(int quarters)
+        {
+            return GetQuarterEnd(DateTime.Now, quarters);
         }
 
         public static DateTime GetQuarterEnd()
         {
-            return GetQuarterEnd(DateTime.Now);
+            return GetQuarterEnd(DateTime.Now, 0);
         }
 
         //-------------------------------------------------------Year---------------------------------------------//

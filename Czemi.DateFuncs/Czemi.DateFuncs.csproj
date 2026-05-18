@@ -12,8 +12,8 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
-    <Version>1.2.1.0</Version>
-    <PackageReleaseNotes>Added extra range options to DateRange class</PackageReleaseNotes>
+    <Version>1.2.2.0</Version>
+    <PackageReleaseNotes>Spellings and rationalisation</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/Ssemakula/Czemi.DateFuncs</RepositoryUrl>
     <PackageTags>Dates; Date Periods; Date Range</PackageTags>
   </PropertyGroup>

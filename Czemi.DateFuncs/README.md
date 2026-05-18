@@ -29,14 +29,86 @@ Or via .NET CLI:
 
 `using Czemi.DateFuncs;`
 
-### Date Range Operations
 
+## API Reference
+
+### DateFunc Class
+
+#### Days Methods
+- `GetDaysRange(int days)` / `GetDaysRange(DateTime, int)` - Get range for a number of days
+
+#### Week Methods
+- `GetWeekRange()` / `GetWeekRange(DateTime)` / `GetWeeksRange(DateTime , int )` - Get week range (Monday-Sunday)
+- `GetPrevWeekRange()` / `GetPrevWeekRange(DateTime)` / `GetPrevWeekRange(DateTime, int)` - Get previous week range
+- `GetWeek2DateRange()` / `GetWeek2DateRange(DateTime)` / `GetWeek2DateRange(DateTime, int)` - Get week-to-date range
+
+#### Month Methods
+- `GetMonthEnd()` / `GetMonthEnd(DateTime)` / `GetMonthEnd(DateTime, int)` - Get last day of month
+- `GetMonthRange()` / `GetMonthRange(DateTime)` / `GetMonthRange(DateTime, int)` - Get full month range
+- `GetPrevMonthRange()` / `GetPrevMonthRange(DateTime)` / `GetPrevMonthRange(DateTime, int)` - Get previous month range
+- `GetMonth2DateRange()` / `GetMonth2DateRange(DateTime)` / `GetMonth2DateRange(DateTime, int)` - Get month-to-date range
+- 
+
+#### Quarter Methods
+- `GetQuarterRange()` / `GetQuarterRange(DateTime)` / `GetQuarterRange(DateTime, int)` - Get quarter range
+- `GetPrevQuarterRange()` / `GetPrevQuarterRange(DateTime)` / `GetPrevQuarterRange(DateTime, int)` - Get previous quarter range
+- `GetQuarter2DateRange()` / `GetQuarter2DateRange(DateTime)` / `GetQuarter2DateRange(DateTime, int)` - Get quarter-to-date range
+
+#### Year Methods
+- `GetYearRange()` / `GetYearRange(DateTime)` - Get full year range
+- `GetPrevYearRange()` / `GetPrevYearRange(DateTime)` - Get previous year range
+- `GetYear2DateRange()` / `GetYear2DateRange(DateTime)` - Get year-to-date range
+
+#### String Extensions
+- `ToDate(this string input, string format = "")` - Parse string to DateTime with optional format
+
+### DateRange Class
+
+#### Properties
+- `Start` - Start date of the range
+- `End` - End date of the range
+
+#### Static Factory Methods
+- `ThisWeek()` - Current week range
+- `ThisMonth()` - Current month range
+- `ThisQuarter()` - Current quarter range
+- `ThisYear()` - Current year range
+- `LastWeek()` - Previous week range
+- `LastMonth()` - Previous month range
+- `LastQuarter()` - Previous quarter range
+- `LastYear()` - Previous year range
+
+#### Methods
+- `ToString()` - Returns formatted string representation
+
+## Examples
+
+##### Get sales data for current month 
+`var currentMonth = DateRange.ThisMonth();` 
+`var sales = GetSales(currentMonth.Start, currentMonth.End);`
+##### Compare this quarter vs last quarter var 
+`thisQuarter = DateRange.ThisQuarter();` 
+`var lastQuarter = DateRange.LastQuarter();` 
+`var comparison = CompareSales(thisQuarter, lastQuarter);`
+##### Year-to-date analysis 
+`var ytd = DateFunc.GetYear2DateRange(); `
+`var ytdRevenue = CalculateRevenue(ytd.Start, ytd.End);`
+
+#### Getting Month End Dates
+##### Current month end 
+`var thisMonthEnd = DateFunc.GetMonthEnd();` 
+`Console.WriteLine($"This month ends on: {thisMonthEnd}");`
+##### Specific month end 
+`var febEnd = DateFunc.GetMonthEnd(new DateTime(2028, 2, 1));` 
+`Console.WriteLine($"February 2028 ends on: {febEnd}");` // 2/29/2028 (leap year)
 ##### Get the last day of the current month 
 `DateTime monthEnd = DateFunc.GetMonthEnd();`
 ##### Get the last day of a specific month 
 `DateTime specificMonthEnd = DateFunc.GetMonthEnd(new DateTime(2023, 2, 10));` // Returns: 28/02/2023
 
-
+##### Get a date range for a nuer of days
+`DateRange last7Days = DateFunc.GetDaysRange(-7);` // Last 7 days from today
+`DateRange next7Days = DateFunc.GetDaysRange(new DateTime(2025,11,1), 7);` // Next 7 days from date
 ##### Get range from start of month to today 
 `DateRange monthToDate = DateFunc.GetMonth2DateRange();`
 ##### Get range from start of quarter to today 
@@ -92,8 +164,7 @@ DateFunc.GetMonthRange();` // Or `DateRange thisMonth = DateRange.ThisMonth();`
 ##### Handles various separators: /, -, ., :, space 
 `var (date6, success6) = "2023.11.07".ToDate();`
 
-
-### Working with DateRange Objects
+#### Working with DateRange Objects
 
 ##### Create a date range 
 `var range = new DateRange();` 
@@ -106,74 +177,6 @@ DateFunc.GetMonthRange();` // Or `DateRange thisMonth = DateRange.ThisMonth();`
 `Console.WriteLine(range.ToString());` // Output: *"1/01/2023 to 1/01/2024"*
 ##### Access start and end dates 
 `DateTime start = range.Start;` `DateTime end = range.End;`
-
-## API Reference
-
-### DateFunc Class
-
-#### Month Methods
-- `GetMonthEnd()` / `GetMonthEnd(DateTime)` - Get last day of month
-- `GetMonthRange()` / `GetMonthRange(DateTime)` - Get full month range
-- `GetPrevMonthRange()` / `GetPrevMonthRange(DateTime)` - Get previous month range
-- `GetMonth2DateRange()` / `GetMonth2DateRange(DateTime)` - Get month-to-date range
-
-#### Quarter Methods
-- `GetQuarterRange()` / `GetQuarterRange(DateTime)` - Get quarter range
-- `GetPrevQuarterRange()` / `GetPrevQuarterRange(DateTime)` - Get previous quarter range
-- `GetQuarter2DateRange()` / `GetQuarter2DateRange(DateTime)` - Get quarter-to-date range
-
-#### Week Methods
-- `GetWeekRange()` / `GetWeekRange(DateTime)` - Get week range (Monday-Sunday)
-- `GetPrevWeekRange()` / `GetPrevWeekRange(DateTime)` - Get previous week range
-- `GetWeek2DateRange()` / `GetWeek2DateRange(DateTime)` - Get week-to-date range
-
-#### Year Methods
-- `GetYearRange()` / `GetYearRange(DateTime)` - Get full year range
-- `GetPrevYearRange()` / `GetPrevYearRange(DateTime)` - Get previous year range
-- `GetYear2DateRange()` / `GetYear2DateRange(DateTime)` - Get year-to-date range
-
-#### String Extensions
-- `ToDate(this string input, string format = "")` - Parse string to DateTime with optional format
-
-### DateRange Class
-
-#### Properties
-- `Start` - Start date of the range
-- `End` - End date of the range
-
-#### Static Factory Methods
-- `ThisWeek()` - Current week range
-- `ThisMonth()` - Current month range
-- `ThisQuarter()` - Current quarter range
-- `ThisYear()` - Current year range
-- `LastWeek()` - Previous week range
-- `LastMonth()` - Previous month range
-- `LastQuarter()` - Previous quarter range
-- `LastYear()` - Previous year range
-
-#### Methods
-- `ToString()` - Returns formatted string representation
-
-## Examples
-
-##### Get sales data for current month 
-`var currentMonth = DateRange.ThisMonth();` 
-`var sales = GetSales(currentMonth.Start, currentMonth.End);`
-##### Compare this quarter vs last quarter var 
-`thisQuarter = DateRange.ThisQuarter();` 
-`var lastQuarter = DateRange.LastQuarter();` 
-`var comparison = CompareSales(thisQuarter, lastQuarter);`
-##### Year-to-date analysis 
-`var ytd = DateFunc.GetYear2DateRange(); `
-`var ytdRevenue = CalculateRevenue(ytd.Start, ytd.End);`
-
-#### Getting Month End Dates
-##### Current month end 
-`var thisMonthEnd = DateFunc.GetMonthEnd();` 
-`Console.WriteLine($"This month ends on: {thisMonthEnd}");`
-##### Specific month end 
-`var febEnd = DateFunc.GetMonthEnd(new DateTime(2028, 2, 1));` 
-`Console.WriteLine($"February 2028 ends on: {febEnd}");` // 2/29/2028 (leap year)
 
 ## License
 
