@@ -9,6 +9,7 @@ A comprehensive .NET library for working with date ranges and date parsing, prov
 - **"To-Date" Ranges: Get ranges from the start of a period to a specific date
 - **Previous Period Ranges**: Easily get ranges for previous weeks, months, quarters, and years
 - **Auto-Swapping Date Range**: `DateRange` class automatically ensures Start is before End
+- **Nullable Date Handling**: Allow null values for date ranges
 - **Static Factory Methods**: Create common date ranges with `DateRange.ThisWeek()`, `DateRange.ThisMonth()`, etc.
 
 ## Installation
@@ -69,14 +70,58 @@ Or via .NET CLI:
 - `End` - End date of the range
 
 #### Static Factory Methods
+- `Days2Date(int)` - Range number of days to current date
+- `Days2Date(DateTime, int)` - Range number of days to specified date
 - `ThisWeek()` - Current week range
-- `ThisMonth()` - Current month range
-- `ThisQuarter()` - Current quarter range
-- `ThisYear()` - Current year range
+- `Week()` - Current week range
+- `Week(DateTime)` - Week of specified date
 - `LastWeek()` - Previous week range
+- `PrevWeek()` - Previous week range
+- `PrevWeek(DateTime)` - Previous week range
+- `ThisWeek2Date()` - Current week range
+- `PrevWeek2Date()` - Previous week range
+- `PrevWeek2Date(DateTime)` - Previous week range of specified date
+- `Week2Date()` - Current week range to date
+- `Week2Date(DateTime)` - Week range of specified date to date
+- `Week2Date(DateTime, int)` - Week range of specified date to date with specified number of weeks to date
+- `Week2Date(int)` - Week range with specified number of weeks to date
+- `ThisMonth()` - Current month range
+- `Month()` - Current month range
 - `LastMonth()` - Previous month range
+- `PrevMonth()` - Previous month range
+- `PrevMonth(DateTime)` - Previous month range of a specified date
+- `MonthsRange()` - Current month range
+- `MonthsRange(DateTime)` - Month range of specified date
+- `MonthsRange(DateTime, int months)` - Month range of specified date with specified number of months
+- `MonthsRange(int months)` - Month range with specified number of months
+- `Months2Date()` - Current month range to date
+- `PrevMonths2Date()` - Previous month range to date
+- `PrevMonths2Date(DateTime)` - Previous month range of specified date to date
+- `ThisQuarter()` - Current quarter range
+- `Quarter()` - Current quarter range
+- `Quarter(DateTime)` - Quarter range of specified date
+- `Quarter(DateTime, int quarters)` - Quarter range of specified date with specified number of quarters
+- `Quarter(int quarters)` - Quarter range with specified number of quarters
 - `LastQuarter()` - Previous quarter range
+- `PrevQuarter()` - Previous quarter range
+- `PrevQuarter(DateTime)` - Previous quarter range of specified date
+- `PrevQuarter(int quarters)` - Previous quarter range with specified number of quarters
+- `PrevQuarter(DateTime, int quarters)` - Previous quarter range of specified date with specified number of quarters
+- `Quarter2Date()` - Current quarter range to date
+- `Quarter2Date(DateTime)` - Current quarter range of specified date to date
+- `Quarter2Date(DateTime, int quarters)` - Current quarter range of specified date to date with specified number of quarters
+- `Quarter2Date(int quarters)` - Current quarter range to date with specified number of quarters
+- `LastQuarter2Date()` - Previous quarter range to date
+- `PrevQuarter2Date(DateTime)` - Previous quarter range of specified date to date
+- `ThisYear()` - Current year range
+- `Year()` - Current year range
 - `LastYear()` - Previous year range
+- `PrevYear()` - Previous year range
+- `LastYear2Date()` - Previous year range to date
+- `PrevYear2Date()` - Previous year range to date
+- `PrevYear2Date(DateTime)` - Previous year range of specified date to date
+- `ThisYear2Date()` - Current year range to date
+- `Year2Date(DateTime)` - Current year range of specified date to date
 
 #### Methods
 - `ToString()` - Returns formatted string representation

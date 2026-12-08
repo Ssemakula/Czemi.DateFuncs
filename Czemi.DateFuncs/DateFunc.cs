@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Czemi.DateFuncs
 {
@@ -28,11 +26,7 @@ namespace Czemi.DateFuncs
             // Calculate offset where Monday is the first day of the week
             int diff = (7 + (date.DayOfWeek - DayOfWeek.Monday)) % 7;
 
-            return new DateRange
-            {
-                Start = date.AddDays(-diff).Date,
-                End = date.AddDays(6 - diff).Date
-            };
+            return new DateRange(date.AddDays(-diff).Date, date.AddDays(6 - diff).Date);
         }
 
         public static DateRange GetWeekRange()
@@ -112,7 +106,7 @@ namespace Czemi.DateFuncs
 
         public static DateTime GetWeekStart(DateTime date)
         {
-            return GetWeekRange(date).Start;
+            return (DateTime)GetWeekRange(date).Start;
         }
 
         public static DateTime GetWeekStart()
@@ -122,7 +116,7 @@ namespace Czemi.DateFuncs
 
         public static DateTime GetWeekEnd(DateTime date)
         {
-            return GetWeekRange(date).End;
+            return (DateTime)GetWeekRange(date).End;
         }
 
         public static DateTime GetWeekEnd()
@@ -356,7 +350,7 @@ namespace Czemi.DateFuncs
 
         public static DateTime GetQuarterStart(DateTime date, int quarters)
         {
-            return GetQuarterRange(date, quarters).Start;
+            return (DateTime)GetQuarterRange(date, quarters).Start;
         }
 
         public static DateTime GetQuarterStart(DateTime date)
@@ -376,7 +370,7 @@ namespace Czemi.DateFuncs
 
         public static DateTime GetQuarterEnd(DateTime date, int quarters)
         {
-            return GetQuarterRange(date, quarters).End;
+            return (DateTime)GetQuarterRange(date, quarters).End;
         }
 
         public static DateTime GetQuarterEnd(DateTime date)

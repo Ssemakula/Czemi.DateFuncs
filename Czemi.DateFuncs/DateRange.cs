@@ -1,22 +1,19 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Czemi.DateFuncs
 {
     public class DateRange
     {
-        private DateTime _start, _end;
+        private DateTime? _start;
+        private DateTime? _end;
 
-        public DateRange()
+        public DateRange() : this(DateTime.MinValue, DateTime.MaxValue)
         {
-            _start = DateTime.MinValue;
-            _end = DateTime.MaxValue;
         }
 
-        public DateRange(DateTime start, DateTime end)
+        public DateRange(DateTime? start, DateTime? end = null)
         {
-            if (start > end)
+            if (start.HasValue && end.HasValue && start > end)
             {
                 _start = end;
                 _end = start;
@@ -28,15 +25,15 @@ namespace Czemi.DateFuncs
             }
         }
 
-        public DateTime Start
+        public DateTime? Start
         {
-            get { return _start; }
+            get => _start;
             set
             {
-                if (value > _end)
+                if (value.HasValue && _end.HasValue && value.Value > _end.Value)
                 {
-                    _start = _end;
-                    _end = value;
+                    _start = _end.Value;
+                    _end = value.Value;
                 }
                 else
                 {
@@ -45,15 +42,15 @@ namespace Czemi.DateFuncs
             }
         }
 
-        public DateTime End
+        public DateTime? End
         {
-            get { return _end; }
+            get => _end;
             set
             {
-                if (value < _start)
+                if (value.HasValue && _start.HasValue && value.Value < _start.Value)
                 {
                     _end = _start;
-                    _start = value;
+                    _start = value.Value;
                 }
                 else
                 {
@@ -121,7 +118,22 @@ namespace Czemi.DateFuncs
 
         public override string ToString()
         {
-            return $"{Start.ToShortDateString()} to {End.ToShortDateString()}";
+            if (!Start.HasValue && !End.HasValue)
+            {
+                return "Empty date range";
+            }
+            else if (!Start.HasValue)
+            {
+                return $"Up to {End.Value:d}";
+            }
+            else if (!End.HasValue)
+            {
+                return $"From {Start.Value:d}";
+            }
+            else
+            {
+                return $"{Start.Value:d} to {End.Value:d}";
+            }
         }
     }
 }
